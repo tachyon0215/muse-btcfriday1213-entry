@@ -33,6 +33,8 @@ MAX_CHARS = 160
 
 def validate(text: str) -> None:
     """Raise if the entry line would fail the competition gate."""
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     if not text.strip():
         raise ValueError("entry is blank")
     if not MIN_CHARS <= len(text) <= MAX_CHARS:
